@@ -110,7 +110,7 @@ app.get("/api/workspace", (req, res) => {
     title: course.course_name,
 
     description:
-      `${course.relevanceTier} Â· ${Math.round(
+      `${course.relevanceTier} · ${Math.round(
         course.cohortPeerRate * 100
       )}% of comparable CS peers selected this course.`,
 
@@ -487,7 +487,7 @@ app.post(
           continue;
         }
 
-        // Open seats â†’ enrol
+        // Open seats → enrol
         if (
           availability.available &&
           item.action !== "enrolled"
@@ -497,7 +497,7 @@ app.post(
           );
         }
 
-        // Full â†’ waitlist
+        // Full → waitlist
         if (
           !availability.available &&
           item.action !== "waitlisted"
