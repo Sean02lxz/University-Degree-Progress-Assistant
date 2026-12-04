@@ -587,37 +587,93 @@ Historical academic data remains unchanged.
 
 # Validation and Evaluation
 
-AI recommendations are evaluated independently using deterministic checks.
+AI-generated recommendations are evaluated independently using
+deterministic validation and historical DORIS relevance labels.
 
-The frozen evaluation run contains:
+## Evaluation Design
 
-```text
-10 AI planning scenarios
-37 total recommendations
-```
+The frozen evaluation conducted on December 4, 2026, contains:
 
-Results:
+- 32 distinct planning scenarios;
+- 111 course recommendations;
+- 97 OpenAI API calls.
+
+The test design covers four planning interests, four credit
+limits, and two availability preferences.
+
+## Results
 
 | Metric | Result |
 |---|---:|
-| Valid Plan Rate | 100.0% |
-| Credit Limit Compliance | 100.0% |
-| Eligibility Compliance | 100.0% |
-| Open-Seat Compliance | 100.0% |
-| Prerequisite Compliance | 100.0% |
-| Historical Selection Overlap | 27.0% |
-| Passed Future-Course Overlap | 18.9% |
+| Successful Requests | 32/32 |
+| Failed Requests | 0 |
+| Request Success Rate | 100% |
+| Valid Plan Rate | 100% |
+| Nonempty Valid Plan Rate | 100% |
+| Credit Limit Compliance | 100% |
+| Eligibility Compliance | 100% |
+| Open-Seat Constraint Compliance | 100% |
+| Prerequisite Compliance | 100% |
+| Open-Seat Recommendation Rate | 99.10% |
+| Precision@3 | 33.33% |
+| Recall@3 | 12.50% |
+| Historical Selection Overlap | 31.53% |
+| Passed Future-Course Overlap | 21.62% |
+| Mean Latency | 5,545.89 ms |
+| Median Latency | 5,338.26 ms |
+| P95 Latency | 8,430.03 ms |
+| Estimated Cost per 100 Requests | $0.081019 USD |
 
-Evaluation artifacts:
+Open-seat constraint compliance is evaluated only for requests
+where openOnly is true.
 
-```text
-evaluate-batch.mjs
-evaluation-results.json
-evaluation-results.csv
-docs/udpa_evaluation_metrics.png
-```
+When openOnly is false, recommendations for full courses are
+permitted.
 
-Historical overlap measures recommendation relevance and should not be interpreted as prediction accuracy.
+## API Usage Tracking
+
+The planning agent supports an optional telemetry parameter for
+recording model identifiers and token usage across API calls.
+
+This includes intermediate responses generated during tool calling.
+
+The frozen evaluation recorded:
+
+- 261,367 input tokens;
+- 121,496 cached input tokens;
+- 14,997 output tokens;
+- 276,364 total tokens.
+
+Estimated total evaluation cost: $0.02592606 USD.
+
+Telemetry is collected internally during evaluation and does not
+change the existing frontend planning API contract.
+
+Latency measures local agent execution and deterministic evaluation
+checks rather than complete cloud-hosted HTTP response times.
+
+## Historical Relevance
+
+Precision@3 and Recall@3 compare the first three returned
+recommendations against Student 150's historical selections.
+
+The historical label set contains eight courses, of which four
+appear within the eligible candidate pool.
+
+Historical overlap measures retrospective recommendation relevance,
+not prediction accuracy.
+
+The evaluation covers one student and uses retrospective offering
+information and same-semester peer evidence.
+
+## Evaluation Artifacts
+
+- `evaluate-batch.mjs`
+- `evaluation-results.json`
+- `evaluation-results.csv`
+- `plot-evaluation.py`
+- `docs/udpa_evaluation_metrics.png`
+- `external-test-cases.md`
 
 ---
 

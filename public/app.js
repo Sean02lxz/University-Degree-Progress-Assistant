@@ -1,6 +1,7 @@
 import {student as demoStudent,completed as demoCompleted,requirements as demoRequirements,courses as demoCourses} from './data.js';
 import {audit,eligibility,validatePlan,recommend} from './domain.js';
 import {api,isDemo} from './api.js';
+import { evaluationPage } from './evaluation.js';
 const $=s=>document.querySelector(s);
 const escape=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let student=demoStudent,completed=demoCompleted,requirements=demoRequirements,courses=structuredClone(demoCourses);
@@ -10,7 +11,14 @@ if(!Array.isArray(state.plan))state.plan=[];
 if(!state.enrolments||typeof state.enrolments!=='object')state.enrolments={};
 let query='',area='all',availability='all',
     proposal=null,enrolmentProposal=null,noticeTimer;
-const pages={overview:'Overview',requirements:'Degree requirements',courses:'Course explorer',planner:'Semester planner',assistant:'Planning assistant'};
+const pages = {
+  overview: 'Overview',
+  requirements: 'Degree requirements',
+  courses: 'Course explorer',
+  planner: 'Semester planner',
+  assistant: 'Planning assistant',
+  evaluation: 'Evaluation'
+};
 const page=()=>Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'overview';
 const earned=()=>completed.reduce((s,c)=>s+c.credits,0);
 const totalPlan=()=>state.plan.reduce((s,code)=>s+(courses.find(c=>c.code===code)?.credits||0),0);
@@ -438,7 +446,14 @@ function assistant() {
   `;
 }
 function proposalHtml(){return `<p class="eyebrow">YOUR SUGGESTED STARTING POINT</p><h2>${escape(proposal.term)}</h2><p class="muted">${proposal.codes.length} courses · ${proposal.codes.reduce((s,code)=>s+courses.find(c=>c.code===code).credits,0)} credits. Review this suggestion before replacing your current plan.</p>${proposal.codes.map(code=>{const c=courses.find(c=>c.code===code);return `<div class="suggested-course"><span class="course-code">${escape(code)}</span><h3>${escape(c.title)}</h3><p>${c.credits} credits · ${escape(requirements.find(r=>r.id===c.area)?.label||c.area)}${c.seats?'':' · Waitlist required'}</p></div>`;}).join('')}${!proposal.codes.length?'<p>No eligible courses match these preferences. Try another semester or allow waitlisted courses.</p>':'<button class="button wide" data-action="apply-proposal">Use this plan →</button>'}`;}
-function render(){const active=page();$('#main').innerHTML=({overview,requirements:requirementsPage,courses:explorer,planner,assistant}[active])();$('#page-crumb').textContent=pages[active];document.title=`${pages[active]} · UDPA`;document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===active);if(a.dataset.nav===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('#plan-count').textContent=state.plan.length;}
+function render(){const active=page();$('#main').innerHTML=({
+  overview,
+  requirements: requirementsPage,
+  courses: explorer,
+  planner,
+  assistant,
+  evaluation: evaluationPage
+}[active])();$('#page-crumb').textContent=pages[active];document.title=`${pages[active]} · UDPA`;document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===active);if(a.dataset.nav===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('#plan-count').textContent=state.plan.length;}
 async function confirmAction(title,description){$('#confirm-title').textContent=title;$('#confirm-description').textContent=description;const dialog=$('#confirm-dialog');dialog.showModal();return new Promise(resolve=>dialog.addEventListener('close',()=>resolve(dialog.returnValue==='confirm'),{once:true}));}
 async function add(code){const next=[...state.plan,code];const check=validatePlan(next,courses,completed,state.term);if(!check.valid){toast(check.errors[0]);return;}state.plan=next;persist();render();toast(`${code} added to your plan.`);}
 let semesterBusy = false;

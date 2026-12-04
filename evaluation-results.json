@@ -1,156 +1,3507 @@
 {
   "metrics": {
-    "generatedAt": "2026-11-11T22:45:13.661Z",
-    "totalTests": 10,
-    "totalRecommendations": 37,
+    "generatedAt": "2026-12-04T22:46:46.030Z",
+    "evaluationVersion": 2,
+    "studentId": "150",
+    "planningTerm": "2018-19 Semester 1",
+    "rankingCutoff": 3,
+    "totalTests": 32,
+    "totalRecommendations": 111,
+    "candidatePoolSize": 27,
+    "historicalLabelCount": 8,
+    "passedHistoricalLabelCount": 5,
+    "reachableHistoricalLabelCount": 4,
+    "successfulRequests": 32,
+    "failedRequests": 0,
+    "requestSuccessRate": 100,
     "validPlanRate": 100,
+    "nonemptyValidPlanRate": 100,
     "creditLimitCompliance": 100,
     "eligibilityCompliance": 100,
     "openSeatCompliance": 100,
+    "openSeatConstraintPlanRate": 100,
+    "openSeatRecommendationRate": 99.1,
     "prerequisiteCompliance": 100,
-    "historicalSelectionOverlap": 27,
-    "passedFutureCourseOverlap": 18.9
+    "historicalSelectionOverlap": 31.53,
+    "passedFutureCourseOverlap": 21.62,
+    "precisionAt3": 33.33,
+    "recallAt3": 12.5,
+    "averageLatencyMs": 5545.89,
+    "medianLatencyMs": 5338.26,
+    "p95LatencyMs": 8430.03,
+    "totalApiCalls": 97,
+    "measuredApiCalls": 97,
+    "measuredCacheUsageCalls": 97,
+    "inputTokens": 261367,
+    "cachedInputTokens": 121496,
+    "outputTokens": 14997,
+    "totalTokens": 276364,
+    "usageComplete": true,
+    "cacheUsageComplete": true,
+    "models": [
+      "gpt-6-luna"
+    ],
+    "estimatedTotalCostUsd": 0.02592606,
+    "estimatedCostPer100RequestsUsd": 0.081019,
+    "pricing": {
+      "model": "gpt-6-luna",
+      "input": 0.1,
+      "cachedInput": 0.01,
+      "cacheWrite": 0.125,
+      "output": 0.5,
+      "unit": "USD per million tokens",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "verifiedAt": "2026-12-04"
+    },
+    "costUsageComplete": true,
+    "cacheWriteUsageComplete": true
+  },
+  "methodology": {
+    "testDesign": "4 interests x 4 credit limits x 2 availability settings",
+    "relevanceLabels": "Student 150 historical target-semester selections",
+    "ranking": "First 3 returned course codes",
+    "latencyScope": "Planning agent and deterministic validation; excludes HTTP and browser rendering",
+    "evaluationScope": "Single-student retrospective recommendation evaluation",
+    "failedRequestPolicy": "Failures remain in request-level metrics and receive zero precision and recall",
+    "historicalSelectionCodes": [
+      "193",
+      "196",
+      "4123",
+      "4172",
+      "4581",
+      "4593",
+      "4702",
+      "4736"
+    ],
+    "passedHistoricalCodes": [
+      "193",
+      "4123",
+      "4172",
+      "4581",
+      "4593"
+    ],
+    "reachableHistoricalCodes": [
+      "4123",
+      "4581",
+      "4593",
+      "4736"
+    ]
   },
   "results": [
     {
-      "test": "Balanced 6 credits",
-      "codes": "4580, 1099, 4151",
-      "credits": 6,
+      "id": 1,
+      "test": "balanced | 6 credits | Open only",
+      "interest": "balanced",
       "maxCredits": 6,
+      "openOnly": true,
+      "success": true,
       "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4583",
+      "credits": 6,
+      "recommendationCount": 2,
       "creditCompliant": true,
       "eligibilityCompliant": true,
       "openSeatCompliant": true,
       "prerequisiteCompliant": true,
+      "eligibleCount": 2,
+      "openSeatCount": 2,
+      "prerequisiteCompliantCount": 2,
+      "historicalMatches": 0,
+      "passedHistoricalMatches": 0,
       "futureMatches": "",
       "passedFutureMatches": "",
-      "errors": ""
+      "precisionAt3": 0,
+      "recallAt3": 0,
+      "latencyMs": 5673.89,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7960,
+      "cachedInputTokens": 7138,
+      "outputTokens": 454,
+      "totalTokens": 8414,
+      "models": "gpt-6-luna"
     },
     {
-      "test": "Balanced 9 credits",
-      "codes": "4580, 4593, 4583, 4151",
-      "credits": 9,
-      "maxCredits": 9,
+      "id": 2,
+      "test": "balanced | 6 credits | Waitlist allowed",
+      "interest": "balanced",
+      "maxCredits": 6,
+      "openOnly": false,
+      "success": true,
       "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4151",
+      "credits": 6,
+      "recommendationCount": 3,
       "creditCompliant": true,
       "eligibilityCompliant": true,
-      "openSeatCompliant": true,
+      "openSeatCompliant": null,
       "prerequisiteCompliant": true,
+      "eligibleCount": 3,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 3,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
       "futureMatches": "4593",
       "passedFutureMatches": "4593",
-      "errors": ""
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 4079.99,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7868,
+      "cachedInputTokens": 3568,
+      "outputTokens": 299,
+      "totalTokens": 8167,
+      "models": "gpt-6-luna"
     },
     {
-      "test": "Balanced 12 credits",
-      "codes": "4580, 4736, 4583, 4124",
-      "credits": 12,
-      "maxCredits": 12,
+      "id": 3,
+      "test": "balanced | 9 credits | Open only",
+      "interest": "balanced",
+      "maxCredits": 9,
+      "openOnly": true,
+      "success": true,
       "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 1099, 4151",
+      "credits": 8,
+      "recommendationCount": 4,
       "creditCompliant": true,
       "eligibilityCompliant": true,
       "openSeatCompliant": true,
       "prerequisiteCompliant": true,
-      "futureMatches": "4736",
-      "passedFutureMatches": "",
-      "errors": ""
+      "eligibleCount": 4,
+      "openSeatCount": 4,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 5989.7,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8125,
+      "cachedInputTokens": 3568,
+      "outputTokens": 485,
+      "totalTokens": 8610,
+      "models": "gpt-6-luna"
     },
     {
-      "test": "Balanced 15 credits",
+      "id": 4,
+      "test": "balanced | 9 credits | Waitlist allowed",
+      "interest": "balanced",
+      "maxCredits": 9,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 1099, 4151, 4163",
+      "credits": 9,
+      "recommendationCount": 5,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 5,
+      "openSeatCount": 5,
+      "prerequisiteCompliantCount": 5,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 7124.06,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8385,
+      "cachedInputTokens": 3569,
+      "outputTokens": 733,
+      "totalTokens": 9118,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 5,
+      "test": "balanced | 12 credits | Open only",
+      "interest": "balanced",
+      "maxCredits": 12,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4593, 260",
+      "credits": 12,
+      "recommendationCount": 4,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 4,
+      "openSeatCount": 4,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4736, 4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 66.67,
+      "recallAt3": 25,
+      "latencyMs": 4842.41,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8000,
+      "cachedInputTokens": 3569,
+      "outputTokens": 359,
+      "totalTokens": 8359,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 6,
+      "test": "balanced | 12 credits | Waitlist allowed",
+      "interest": "balanced",
+      "maxCredits": 12,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4593, 1099",
+      "credits": 12,
+      "recommendationCount": 4,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 4,
+      "openSeatCount": 4,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4736, 4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 66.67,
+      "recallAt3": 25,
+      "latencyMs": 4687.14,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7991,
+      "cachedInputTokens": 3568,
+      "outputTokens": 338,
+      "totalTokens": 8329,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 7,
+      "test": "balanced | 15 credits | Open only",
+      "interest": "balanced",
+      "maxCredits": 15,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
       "codes": "4580, 4736, 4593, 4583, 1099",
       "credits": 15,
-      "maxCredits": 15,
-      "valid": true,
+      "recommendationCount": 5,
       "creditCompliant": true,
       "eligibilityCompliant": true,
       "openSeatCompliant": true,
       "prerequisiteCompliant": true,
+      "eligibleCount": 5,
+      "openSeatCount": 5,
+      "prerequisiteCompliantCount": 5,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
       "futureMatches": "4736, 4593",
       "passedFutureMatches": "4593",
-      "errors": ""
+      "precisionAt3": 66.67,
+      "recallAt3": 25,
+      "latencyMs": 10526.46,
+      "errors": "",
+      "apiCalls": 4,
+      "measuredCalls": 4,
+      "cacheMeasuredCalls": 4,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 12854,
+      "cachedInputTokens": 7759,
+      "outputTokens": 911,
+      "totalTokens": 13765,
+      "models": "gpt-6-luna"
     },
     {
-      "test": "Data 9 credits",
-      "codes": "4580, 4593, 4605",
-      "credits": 8,
-      "maxCredits": 9,
+      "id": 8,
+      "test": "balanced | 15 credits | Waitlist allowed",
+      "interest": "balanced",
+      "maxCredits": 15,
+      "openOnly": false,
+      "success": true,
       "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4593, 4583, 1099",
+      "credits": 15,
+      "recommendationCount": 5,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 5,
+      "openSeatCount": 5,
+      "prerequisiteCompliantCount": 5,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4736, 4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 66.67,
+      "recallAt3": 25,
+      "latencyMs": 5651.02,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8041,
+      "cachedInputTokens": 3503,
+      "outputTokens": 445,
+      "totalTokens": 8486,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 9,
+      "test": "data | 6 credits | Open only",
+      "interest": "data",
+      "maxCredits": 6,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593",
+      "credits": 5,
+      "recommendationCount": 2,
       "creditCompliant": true,
       "eligibilityCompliant": true,
       "openSeatCompliant": true,
       "prerequisiteCompliant": true,
+      "eligibleCount": 2,
+      "openSeatCount": 2,
+      "prerequisiteCompliantCount": 2,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
       "futureMatches": "4593",
       "passedFutureMatches": "4593",
-      "errors": ""
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 4036.13,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7653,
+      "cachedInputTokens": 3503,
+      "outputTokens": 269,
+      "totalTokens": 7922,
+      "models": "gpt-6-luna"
     },
     {
-      "test": "Data 12 credits",
-      "codes": "4580, 4593, 4605, 4712",
-      "credits": 12,
-      "maxCredits": 12,
+      "id": 10,
+      "test": "data | 6 credits | Waitlist allowed",
+      "interest": "data",
+      "maxCredits": 6,
+      "openOnly": false,
+      "success": true,
       "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4605",
+      "credits": 6,
+      "recommendationCount": 2,
       "creditCompliant": true,
       "eligibilityCompliant": true,
-      "openSeatCompliant": true,
+      "openSeatCompliant": null,
       "prerequisiteCompliant": true,
-      "futureMatches": "4593",
-      "passedFutureMatches": "4593",
-      "errors": ""
-    },
-    {
-      "test": "Software 9 credits",
-      "codes": "4580, 4593, 4605",
-      "credits": 8,
-      "maxCredits": 9,
-      "valid": true,
-      "creditCompliant": true,
-      "eligibilityCompliant": true,
-      "openSeatCompliant": true,
-      "prerequisiteCompliant": true,
-      "futureMatches": "4593",
-      "passedFutureMatches": "4593",
-      "errors": ""
-    },
-    {
-      "test": "Software 12 credits",
-      "codes": "4580, 4605, 4712, 4593",
-      "credits": 12,
-      "maxCredits": 12,
-      "valid": true,
-      "creditCompliant": true,
-      "eligibilityCompliant": true,
-      "openSeatCompliant": true,
-      "prerequisiteCompliant": true,
-      "futureMatches": "4593",
-      "passedFutureMatches": "4593",
-      "errors": ""
-    },
-    {
-      "test": "Web 9 credits",
-      "codes": "4580, 4583, 4605",
-      "credits": 9,
-      "maxCredits": 9,
-      "valid": true,
-      "creditCompliant": true,
-      "eligibilityCompliant": true,
-      "openSeatCompliant": true,
-      "prerequisiteCompliant": true,
+      "eligibleCount": 2,
+      "openSeatCount": 2,
+      "prerequisiteCompliantCount": 2,
+      "historicalMatches": 0,
+      "passedHistoricalMatches": 0,
       "futureMatches": "",
       "passedFutureMatches": "",
-      "errors": ""
+      "precisionAt3": 0,
+      "recallAt3": 0,
+      "latencyMs": 4418.42,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7843,
+      "cachedInputTokens": 3569,
+      "outputTokens": 309,
+      "totalTokens": 8152,
+      "models": "gpt-6-luna"
     },
     {
-      "test": "Web 12 credits",
-      "codes": "4580, 4736, 4593, 4151",
-      "credits": 11,
-      "maxCredits": 12,
+      "id": 11,
+      "test": "data | 9 credits | Open only",
+      "interest": "data",
+      "maxCredits": 9,
+      "openOnly": true,
+      "success": true,
       "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4712",
+      "credits": 9,
+      "recommendationCount": 3,
       "creditCompliant": true,
       "eligibilityCompliant": true,
       "openSeatCompliant": true,
       "prerequisiteCompliant": true,
+      "eligibleCount": 3,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 3,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 6137.78,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7979,
+      "cachedInputTokens": 3569,
+      "outputTokens": 495,
+      "totalTokens": 8474,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 12,
+      "test": "data | 9 credits | Waitlist allowed",
+      "interest": "data",
+      "maxCredits": 9,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4712",
+      "credits": 9,
+      "recommendationCount": 3,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 3,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 3,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 5970.97,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7900,
+      "cachedInputTokens": 3568,
+      "outputTokens": 312,
+      "totalTokens": 8212,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 13,
+      "test": "data | 12 credits | Open only",
+      "interest": "data",
+      "maxCredits": 12,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4605, 4712",
+      "credits": 12,
+      "recommendationCount": 4,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 4,
+      "openSeatCount": 4,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 5471.22,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7918,
+      "cachedInputTokens": 3503,
+      "outputTokens": 455,
+      "totalTokens": 8373,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 14,
+      "test": "data | 12 credits | Waitlist allowed",
+      "interest": "data",
+      "maxCredits": 12,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4605, 4712, 4593",
+      "credits": 12,
+      "recommendationCount": 4,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 4,
+      "openSeatCount": 4,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 0,
+      "recallAt3": 0,
+      "latencyMs": 4516.57,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7827,
+      "cachedInputTokens": 3503,
+      "outputTokens": 299,
+      "totalTokens": 8126,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 15,
+      "test": "data | 15 credits | Open only",
+      "interest": "data",
+      "maxCredits": 15,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4605, 4712, 4583",
+      "credits": 15,
+      "recommendationCount": 5,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 5,
+      "openSeatCount": 5,
+      "prerequisiteCompliantCount": 5,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 5476.27,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8187,
+      "cachedInputTokens": 3569,
+      "outputTokens": 485,
+      "totalTokens": 8672,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 16,
+      "test": "data | 15 credits | Waitlist allowed",
+      "interest": "data",
+      "maxCredits": 15,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4605, 4712",
+      "credits": 12,
+      "recommendationCount": 4,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 4,
+      "openSeatCount": 4,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 3985.67,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7954,
+      "cachedInputTokens": 3569,
+      "outputTokens": 318,
+      "totalTokens": 8272,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 17,
+      "test": "software | 6 credits | Open only",
+      "interest": "software",
+      "maxCredits": 6,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4605",
+      "credits": 6,
+      "recommendationCount": 2,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 2,
+      "openSeatCount": 2,
+      "prerequisiteCompliantCount": 2,
+      "historicalMatches": 0,
+      "passedHistoricalMatches": 0,
+      "futureMatches": "",
+      "passedFutureMatches": "",
+      "precisionAt3": 0,
+      "recallAt3": 0,
+      "latencyMs": 3937.2,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7767,
+      "cachedInputTokens": 3569,
+      "outputTokens": 245,
+      "totalTokens": 8012,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 18,
+      "test": "software | 6 credits | Waitlist allowed",
+      "interest": "software",
+      "maxCredits": 6,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4605",
+      "credits": 6,
+      "recommendationCount": 2,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 2,
+      "openSeatCount": 2,
+      "prerequisiteCompliantCount": 2,
+      "historicalMatches": 0,
+      "passedHistoricalMatches": 0,
+      "futureMatches": "",
+      "passedFutureMatches": "",
+      "precisionAt3": 0,
+      "recallAt3": 0,
+      "latencyMs": 3568.99,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7751,
+      "cachedInputTokens": 3569,
+      "outputTokens": 217,
+      "totalTokens": 7968,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 19,
+      "test": "software | 9 credits | Open only",
+      "interest": "software",
+      "maxCredits": 9,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736",
+      "credits": 8,
+      "recommendationCount": 2,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 2,
+      "openSeatCount": 2,
+      "prerequisiteCompliantCount": 2,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 0,
+      "futureMatches": "4736",
+      "passedFutureMatches": "",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 4135.45,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7806,
+      "cachedInputTokens": 3568,
+      "outputTokens": 273,
+      "totalTokens": 8079,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 20,
+      "test": "software | 9 credits | Waitlist allowed",
+      "interest": "software",
+      "maxCredits": 9,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4605, 4593",
+      "credits": 8,
+      "recommendationCount": 3,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 3,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 3,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 4350.48,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7873,
+      "cachedInputTokens": 3568,
+      "outputTokens": 285,
+      "totalTokens": 8158,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 21,
+      "test": "software | 12 credits | Open only",
+      "interest": "software",
+      "maxCredits": 12,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4605, 4712, 4593",
+      "credits": 12,
+      "recommendationCount": 4,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 4,
+      "openSeatCount": 4,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 0,
+      "recallAt3": 0,
+      "latencyMs": 7188.41,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8447,
+      "cachedInputTokens": 3568,
+      "outputTokens": 809,
+      "totalTokens": 9256,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 22,
+      "test": "software | 12 credits | Waitlist allowed",
+      "interest": "software",
+      "maxCredits": 12,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4593",
+      "credits": 10,
+      "recommendationCount": 3,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 3,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 3,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
       "futureMatches": "4736, 4593",
       "passedFutureMatches": "4593",
-      "errors": ""
+      "precisionAt3": 66.67,
+      "recallAt3": 25,
+      "latencyMs": 4267.72,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7940,
+      "cachedInputTokens": 3569,
+      "outputTokens": 339,
+      "totalTokens": 8279,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 23,
+      "test": "software | 15 credits | Open only",
+      "interest": "software",
+      "maxCredits": 15,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4587, 4593",
+      "credits": 13,
+      "recommendationCount": 4,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 4,
+      "openSeatCount": 4,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4736, 4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 5735.66,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7959,
+      "cachedInputTokens": 3503,
+      "outputTokens": 429,
+      "totalTokens": 8388,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 24,
+      "test": "software | 15 credits | Waitlist allowed",
+      "interest": "software",
+      "maxCredits": 15,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4587, 4605, 4712",
+      "credits": 15,
+      "recommendationCount": 5,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 5,
+      "openSeatCount": 5,
+      "prerequisiteCompliantCount": 5,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 7294.37,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8308,
+      "cachedInputTokens": 3568,
+      "outputTokens": 600,
+      "totalTokens": 8908,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 25,
+      "test": "web | 6 credits | Open only",
+      "interest": "web",
+      "maxCredits": 6,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4604",
+      "credits": 5,
+      "recommendationCount": 2,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 2,
+      "openSeatCount": 2,
+      "prerequisiteCompliantCount": 2,
+      "historicalMatches": 0,
+      "passedHistoricalMatches": 0,
+      "futureMatches": "",
+      "passedFutureMatches": "",
+      "precisionAt3": 0,
+      "recallAt3": 0,
+      "latencyMs": 4335.05,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7828,
+      "cachedInputTokens": 3568,
+      "outputTokens": 295,
+      "totalTokens": 8123,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 26,
+      "test": "web | 6 credits | Waitlist allowed",
+      "interest": "web",
+      "maxCredits": 6,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4604, 4580",
+      "credits": 5,
+      "recommendationCount": 2,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 2,
+      "openSeatCount": 2,
+      "prerequisiteCompliantCount": 2,
+      "historicalMatches": 0,
+      "passedHistoricalMatches": 0,
+      "futureMatches": "",
+      "passedFutureMatches": "",
+      "precisionAt3": 0,
+      "recallAt3": 0,
+      "latencyMs": 4531.56,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7869,
+      "cachedInputTokens": 3569,
+      "outputTokens": 356,
+      "totalTokens": 8225,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 27,
+      "test": "web | 9 credits | Open only",
+      "interest": "web",
+      "maxCredits": 9,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4712",
+      "credits": 9,
+      "recommendationCount": 3,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 3,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 3,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 5022.74,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 7844,
+      "cachedInputTokens": 3503,
+      "outputTokens": 443,
+      "totalTokens": 8287,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 28,
+      "test": "web | 9 credits | Waitlist allowed",
+      "interest": "web",
+      "maxCredits": 9,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4124",
+      "credits": 9,
+      "recommendationCount": 3,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 3,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 3,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 0,
+      "futureMatches": "4736",
+      "passedFutureMatches": "",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 6393.69,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8205,
+      "cachedInputTokens": 3569,
+      "outputTokens": 631,
+      "totalTokens": 8836,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 29,
+      "test": "web | 12 credits | Open only",
+      "interest": "web",
+      "maxCredits": 12,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4593",
+      "credits": 10,
+      "recommendationCount": 3,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 3,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 3,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4736, 4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 66.67,
+      "recallAt3": 25,
+      "latencyMs": 5205.29,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8162,
+      "cachedInputTokens": 3569,
+      "outputTokens": 561,
+      "totalTokens": 8723,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 30,
+      "test": "web | 12 credits | Waitlist allowed",
+      "interest": "web",
+      "maxCredits": 12,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4593, 4605, 4587, 4151",
+      "credits": 12,
+      "recommendationCount": 5,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 5,
+      "openSeatCount": 5,
+      "prerequisiteCompliantCount": 5,
+      "historicalMatches": 1,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 33.33,
+      "recallAt3": 12.5,
+      "latencyMs": 6039.75,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8233,
+      "cachedInputTokens": 3569,
+      "outputTokens": 597,
+      "totalTokens": 8830,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 31,
+      "test": "web | 15 credits | Open only",
+      "interest": "web",
+      "maxCredits": 15,
+      "openOnly": true,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4593, 4583, 4151",
+      "credits": 14,
+      "recommendationCount": 5,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": true,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 5,
+      "openSeatCount": 5,
+      "prerequisiteCompliantCount": 5,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4736, 4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 66.67,
+      "recallAt3": 25,
+      "latencyMs": 8365.71,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8641,
+      "cachedInputTokens": 3569,
+      "outputTokens": 990,
+      "totalTokens": 9631,
+      "models": "gpt-6-luna"
+    },
+    {
+      "id": 32,
+      "test": "web | 15 credits | Waitlist allowed",
+      "interest": "web",
+      "maxCredits": 15,
+      "openOnly": false,
+      "success": true,
+      "valid": true,
+      "nonemptyValid": true,
+      "codes": "4580, 4736, 4593, 4603",
+      "credits": 13,
+      "recommendationCount": 4,
+      "creditCompliant": true,
+      "eligibilityCompliant": true,
+      "openSeatCompliant": null,
+      "prerequisiteCompliant": true,
+      "eligibleCount": 4,
+      "openSeatCount": 3,
+      "prerequisiteCompliantCount": 4,
+      "historicalMatches": 2,
+      "passedHistoricalMatches": 1,
+      "futureMatches": "4736, 4593",
+      "passedFutureMatches": "4593",
+      "precisionAt3": 66.67,
+      "recallAt3": 25,
+      "latencyMs": 8508.65,
+      "errors": "",
+      "apiCalls": 3,
+      "measuredCalls": 3,
+      "cacheMeasuredCalls": 3,
+      "usageComplete": true,
+      "cacheUsageComplete": true,
+      "inputTokens": 8249,
+      "cachedInputTokens": 3503,
+      "outputTokens": 961,
+      "totalTokens": 9210,
+      "models": "gpt-6-luna"
+    }
+  ],
+  "usageDetails": [
+    {
+      "testId": 1,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 342,
+            "output_tokens_details": {
+              "reasoning_tokens": 288
+            },
+            "total_tokens": 3914
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4055,
+            "input_tokens_details": {
+              "cache_write_tokens": 483,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 483
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 46,
+            "output_tokens_details": {
+              "reasoning_tokens": 26
+            },
+            "total_tokens": 4101
+          }
+        }
+      ]
+    },
+    {
+      "testId": 2,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 184,
+            "output_tokens_details": {
+              "reasoning_tokens": 114
+            },
+            "total_tokens": 3755
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3964,
+            "input_tokens_details": {
+              "cache_write_tokens": 393,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 393
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 50,
+            "output_tokens_details": {
+              "reasoning_tokens": 27
+            },
+            "total_tokens": 4014
+          }
+        }
+      ]
+    },
+    {
+      "testId": 3,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 374,
+            "output_tokens_details": {
+              "reasoning_tokens": 288
+            },
+            "total_tokens": 3945
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4221,
+            "input_tokens_details": {
+              "cache_write_tokens": 650,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 650
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 46,
+            "output_tokens_details": {
+              "reasoning_tokens": 20
+            },
+            "total_tokens": 4267
+          }
+        }
+      ]
+    },
+    {
+      "testId": 4,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 565,
+            "output_tokens_details": {
+              "reasoning_tokens": 463
+            },
+            "total_tokens": 4137
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4480,
+            "input_tokens_details": {
+              "cache_write_tokens": 908,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 908
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 102,
+            "output_tokens_details": {
+              "reasoning_tokens": 73
+            },
+            "total_tokens": 4582
+          }
+        }
+      ]
+    },
+    {
+      "testId": 5,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 246,
+            "output_tokens_details": {
+              "reasoning_tokens": 161
+            },
+            "total_tokens": 3818
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4095,
+            "input_tokens_details": {
+              "cache_write_tokens": 523,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 523
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 47,
+            "output_tokens_details": {
+              "reasoning_tokens": 22
+            },
+            "total_tokens": 4142
+          }
+        }
+      ]
+    },
+    {
+      "testId": 6,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 238,
+            "output_tokens_details": {
+              "reasoning_tokens": 152
+            },
+            "total_tokens": 3809
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4087,
+            "input_tokens_details": {
+              "cache_write_tokens": 516,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 516
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 35,
+            "output_tokens_details": {
+              "reasoning_tokens": 9
+            },
+            "total_tokens": 4122
+          }
+        }
+      ]
+    },
+    {
+      "testId": 7,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 386
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3506,
+            "input_tokens_details": {
+              "cache_write_tokens": 3503,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3503
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 404,
+            "output_tokens_details": {
+              "reasoning_tokens": 302
+            },
+            "total_tokens": 3910
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4259,
+            "input_tokens_details": {
+              "cache_write_tokens": 753,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 753
+              },
+              "cached_tokens": 3503
+            },
+            "output_tokens": 427,
+            "output_tokens_details": {
+              "reasoning_tokens": 405
+            },
+            "total_tokens": 4686
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4756,
+            "input_tokens_details": {
+              "cache_write_tokens": 497,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 497
+              },
+              "cached_tokens": 4256
+            },
+            "output_tokens": 27,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 4783
+          }
+        }
+      ]
+    },
+    {
+      "testId": 8,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 386
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3506,
+            "input_tokens_details": {
+              "cache_write_tokens": 3503,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3503
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 350,
+            "output_tokens_details": {
+              "reasoning_tokens": 248
+            },
+            "total_tokens": 3856
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4202,
+            "input_tokens_details": {
+              "cache_write_tokens": 696,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 696
+              },
+              "cached_tokens": 3503
+            },
+            "output_tokens": 42,
+            "output_tokens_details": {
+              "reasoning_tokens": 13
+            },
+            "total_tokens": 4244
+          }
+        }
+      ]
+    },
+    {
+      "testId": 9,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 386
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3506,
+            "input_tokens_details": {
+              "cache_write_tokens": 3503,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3503
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 165,
+            "output_tokens_details": {
+              "reasoning_tokens": 111
+            },
+            "total_tokens": 3671
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3814,
+            "input_tokens_details": {
+              "cache_write_tokens": 308,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 308
+              },
+              "cached_tokens": 3503
+            },
+            "output_tokens": 51,
+            "output_tokens_details": {
+              "reasoning_tokens": 31
+            },
+            "total_tokens": 3865
+          }
+        }
+      ]
+    },
+    {
+      "testId": 10,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 225,
+            "output_tokens_details": {
+              "reasoning_tokens": 171
+            },
+            "total_tokens": 3797
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3938,
+            "input_tokens_details": {
+              "cache_write_tokens": 366,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 366
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 18,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 3956
+          }
+        }
+      ]
+    },
+    {
+      "testId": 11,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 223,
+            "output_tokens_details": {
+              "reasoning_tokens": 137
+            },
+            "total_tokens": 3795
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4074,
+            "input_tokens_details": {
+              "cache_write_tokens": 502,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 502
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 206,
+            "output_tokens_details": {
+              "reasoning_tokens": 183
+            },
+            "total_tokens": 4280
+          }
+        }
+      ]
+    },
+    {
+      "testId": 12,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 214,
+            "output_tokens_details": {
+              "reasoning_tokens": 144
+            },
+            "total_tokens": 3785
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3996,
+            "input_tokens_details": {
+              "cache_write_tokens": 425,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 425
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 33,
+            "output_tokens_details": {
+              "reasoning_tokens": 10
+            },
+            "total_tokens": 4029
+          }
+        }
+      ]
+    },
+    {
+      "testId": 13,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 386
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3506,
+            "input_tokens_details": {
+              "cache_write_tokens": 3503,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3503
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 294,
+            "output_tokens_details": {
+              "reasoning_tokens": 208
+            },
+            "total_tokens": 3800
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4079,
+            "input_tokens_details": {
+              "cache_write_tokens": 573,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 573
+              },
+              "cached_tokens": 3503
+            },
+            "output_tokens": 108,
+            "output_tokens_details": {
+              "reasoning_tokens": 82
+            },
+            "total_tokens": 4187
+          }
+        }
+      ]
+    },
+    {
+      "testId": 14,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 386
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3506,
+            "input_tokens_details": {
+              "cache_write_tokens": 3503,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3503
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 203,
+            "output_tokens_details": {
+              "reasoning_tokens": 117
+            },
+            "total_tokens": 3709
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3988,
+            "input_tokens_details": {
+              "cache_write_tokens": 482,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 482
+              },
+              "cached_tokens": 3503
+            },
+            "output_tokens": 43,
+            "output_tokens_details": {
+              "reasoning_tokens": 17
+            },
+            "total_tokens": 4031
+          }
+        }
+      ]
+    },
+    {
+      "testId": 15,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 363,
+            "output_tokens_details": {
+              "reasoning_tokens": 261
+            },
+            "total_tokens": 3935
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4282,
+            "input_tokens_details": {
+              "cache_write_tokens": 710,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 710
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 56,
+            "output_tokens_details": {
+              "reasoning_tokens": 27
+            },
+            "total_tokens": 4338
+          }
+        }
+      ]
+    },
+    {
+      "testId": 16,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 198,
+            "output_tokens_details": {
+              "reasoning_tokens": 112
+            },
+            "total_tokens": 3770
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4049,
+            "input_tokens_details": {
+              "cache_write_tokens": 477,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 477
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 54,
+            "output_tokens_details": {
+              "reasoning_tokens": 28
+            },
+            "total_tokens": 4103
+          }
+        }
+      ]
+    },
+    {
+      "testId": 17,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 149,
+            "output_tokens_details": {
+              "reasoning_tokens": 95
+            },
+            "total_tokens": 3721
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3862,
+            "input_tokens_details": {
+              "cache_write_tokens": 290,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 290
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 30,
+            "output_tokens_details": {
+              "reasoning_tokens": 10
+            },
+            "total_tokens": 3892
+          }
+        }
+      ]
+    },
+    {
+      "testId": 18,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 133,
+            "output_tokens_details": {
+              "reasoning_tokens": 79
+            },
+            "total_tokens": 3705
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3846,
+            "input_tokens_details": {
+              "cache_write_tokens": 274,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 274
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 18,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 3864
+          }
+        }
+      ]
+    },
+    {
+      "testId": 19,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 190,
+            "output_tokens_details": {
+              "reasoning_tokens": 136
+            },
+            "total_tokens": 3761
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3902,
+            "input_tokens_details": {
+              "cache_write_tokens": 331,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 331
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 18,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 3920
+          }
+        }
+      ]
+    },
+    {
+      "testId": 20,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 187,
+            "output_tokens_details": {
+              "reasoning_tokens": 117
+            },
+            "total_tokens": 3758
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3969,
+            "input_tokens_details": {
+              "cache_write_tokens": 398,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 398
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 33,
+            "output_tokens_details": {
+              "reasoning_tokens": 10
+            },
+            "total_tokens": 4002
+          }
+        }
+      ]
+    },
+    {
+      "testId": 21,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 693,
+            "output_tokens_details": {
+              "reasoning_tokens": 607
+            },
+            "total_tokens": 4264
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4543,
+            "input_tokens_details": {
+              "cache_write_tokens": 972,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 972
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 51,
+            "output_tokens_details": {
+              "reasoning_tokens": 25
+            },
+            "total_tokens": 4594
+          }
+        }
+      ]
+    },
+    {
+      "testId": 22,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 252,
+            "output_tokens_details": {
+              "reasoning_tokens": 182
+            },
+            "total_tokens": 3824
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4035,
+            "input_tokens_details": {
+              "cache_write_tokens": 463,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 463
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 21,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 4056
+          }
+        }
+      ]
+    },
+    {
+      "testId": 23,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 386
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3506,
+            "input_tokens_details": {
+              "cache_write_tokens": 3503,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3503
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 336,
+            "output_tokens_details": {
+              "reasoning_tokens": 250
+            },
+            "total_tokens": 3842
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4120,
+            "input_tokens_details": {
+              "cache_write_tokens": 614,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 614
+              },
+              "cached_tokens": 3503
+            },
+            "output_tokens": 40,
+            "output_tokens_details": {
+              "reasoning_tokens": 14
+            },
+            "total_tokens": 4160
+          }
+        }
+      ]
+    },
+    {
+      "testId": 24,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 487,
+            "output_tokens_details": {
+              "reasoning_tokens": 385
+            },
+            "total_tokens": 4058
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4404,
+            "input_tokens_details": {
+              "cache_write_tokens": 833,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 833
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 48,
+            "output_tokens_details": {
+              "reasoning_tokens": 19
+            },
+            "total_tokens": 4452
+          }
+        }
+      ]
+    },
+    {
+      "testId": 25,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 65,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3571,
+            "input_tokens_details": {
+              "cache_write_tokens": 3568,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3568
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 212,
+            "output_tokens_details": {
+              "reasoning_tokens": 158
+            },
+            "total_tokens": 3783
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3924,
+            "input_tokens_details": {
+              "cache_write_tokens": 353,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 353
+              },
+              "cached_tokens": 3568
+            },
+            "output_tokens": 18,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 3942
+          }
+        }
+      ]
+    },
+    {
+      "testId": 26,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 251,
+            "output_tokens_details": {
+              "reasoning_tokens": 197
+            },
+            "total_tokens": 3823
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3964,
+            "input_tokens_details": {
+              "cache_write_tokens": 392,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 392
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 39,
+            "output_tokens_details": {
+              "reasoning_tokens": 19
+            },
+            "total_tokens": 4003
+          }
+        }
+      ]
+    },
+    {
+      "testId": 27,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 386
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3506,
+            "input_tokens_details": {
+              "cache_write_tokens": 3503,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3503
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 288,
+            "output_tokens_details": {
+              "reasoning_tokens": 218
+            },
+            "total_tokens": 3794
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4005,
+            "input_tokens_details": {
+              "cache_write_tokens": 499,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 499
+              },
+              "cached_tokens": 3503
+            },
+            "output_tokens": 102,
+            "output_tokens_details": {
+              "reasoning_tokens": 79
+            },
+            "total_tokens": 4107
+          }
+        }
+      ]
+    },
+    {
+      "testId": 28,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 520,
+            "output_tokens_details": {
+              "reasoning_tokens": 450
+            },
+            "total_tokens": 4092
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4300,
+            "input_tokens_details": {
+              "cache_write_tokens": 728,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 728
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 45,
+            "output_tokens_details": {
+              "reasoning_tokens": 22
+            },
+            "total_tokens": 4345
+          }
+        }
+      ]
+    },
+    {
+      "testId": 29,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 474,
+            "output_tokens_details": {
+              "reasoning_tokens": 404
+            },
+            "total_tokens": 4046
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4257,
+            "input_tokens_details": {
+              "cache_write_tokens": 685,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 685
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 21,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 4278
+          }
+        }
+      ]
+    },
+    {
+      "testId": 30,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 412,
+            "output_tokens_details": {
+              "reasoning_tokens": 310
+            },
+            "total_tokens": 3984
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4328,
+            "input_tokens_details": {
+              "cache_write_tokens": 756,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 756
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 119,
+            "output_tokens_details": {
+              "reasoning_tokens": 90
+            },
+            "total_tokens": 4447
+          }
+        }
+      ]
+    },
+    {
+      "testId": 31,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3572,
+            "input_tokens_details": {
+              "cache_write_tokens": 3569,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3569
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 819,
+            "output_tokens_details": {
+              "reasoning_tokens": 717
+            },
+            "total_tokens": 4391
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4736,
+            "input_tokens_details": {
+              "cache_write_tokens": 1164,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 1164
+              },
+              "cached_tokens": 3569
+            },
+            "output_tokens": 105,
+            "output_tokens_details": {
+              "reasoning_tokens": 76
+            },
+            "total_tokens": 4841
+          }
+        }
+      ]
+    },
+    {
+      "testId": 32,
+      "calls": [
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 333,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 386
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 3506,
+            "input_tokens_details": {
+              "cache_write_tokens": 3503,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 3503
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 557,
+            "output_tokens_details": {
+              "reasoning_tokens": 455
+            },
+            "total_tokens": 4063
+          }
+        },
+        {
+          "requestedModel": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 4410,
+            "input_tokens_details": {
+              "cache_write_tokens": 904,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 904
+              },
+              "cached_tokens": 3503
+            },
+            "output_tokens": 351,
+            "output_tokens_details": {
+              "reasoning_tokens": 325
+            },
+            "total_tokens": 4761
+          }
+        }
+      ]
     }
   ]
 }

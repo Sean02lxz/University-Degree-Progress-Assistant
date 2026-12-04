@@ -142,7 +142,38 @@ Explain recommendations clearly and concisely.
   return response.output_text;
 }
 
-export async function runPlanningAgent(preferences) {
+export async function runPlanningAgent(preferences, telemetry = null) {
+    // Track API usage across all planning agent calls
+  if (telemetry) {
+    telemetry.calls = [];
+  }
+
+  async function createTrackedResponse(options) {
+    const call = {
+      requestedModel: options.model,
+      model: null,
+      status: "pending",
+      usage: null
+    };
+
+    if (telemetry) {
+      telemetry.calls.push(call);
+    }
+
+    try {
+      const response = await client.responses.create(options);
+
+      call.model = response.model;
+      call.status = response.status || "received";
+      call.usage = response.usage || null;
+
+      return response;
+
+    } catch (error) {
+      call.status = "failed";
+      throw error;
+    }
+  }
   const input = [
     {
       role: "user",
@@ -182,7 +213,7 @@ Only recommend courses returned by the UDPA tools.
     }
   };
 
-  let response = await client.responses.create({
+  let response = await createTrackedResponse({
     model: "gpt-6-luna",
     instructions: `
 You are the agentic degree-planning assistant for UDPA.
@@ -216,7 +247,7 @@ Your final response must be a valid course plan.
       });
     }
 
-    response = await client.responses.create({
+    response = await createTrackedResponse({
       model: "gpt-6-luna",
       instructions: `
 You are the agentic degree-planning assistant for UDPA.

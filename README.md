@@ -62,6 +62,7 @@ The frontend includes:
 - Course Explorer
 - Semester Planner
 - Planning Assistant
+- Evaluation
 
 ### Backend
 
@@ -389,63 +390,162 @@ The current Elastic Beanstalk environment uses HTTP for the course demonstration
 
 ## Evaluation
 
-UDPA was evaluated using a frozen test run containing:
+UDPA was evaluated using a frozen automated evaluation conducted
+on December 4, 2026, containing:
 
-- **10 AI planning scenarios**
-- **37 total course recommendations**
+- **32 AI planning scenarios**
+- **111 total course recommendations**
+- **97 OpenAI API calls**
 
-The test scenarios varied:
+### Experimental Design
 
-- planning interest;
-- requested credit maximum;
-- course-load preference.
+The evaluation uses a full factorial testing design covering
+every combination of:
+
+- 4 planning interests: Balanced, Data, Software, and Web;
+- 4 maximum credit limits: 6, 9, 12, and 15;
+- 2 availability preferences: open seats only or waitlist allowed.
+
+This produces 4 x 4 x 2 = 32 distinct planning scenarios.
 
 ### Frozen Evaluation Metrics
 
 | Metric | Result |
 |---|---:|
-| Valid Plan Rate | **100.0%** |
-| Credit Limit Compliance | **100.0%** |
-| Eligibility Compliance | **100.0%** |
-| Open-Seat Compliance | **100.0%** |
-| Prerequisite Compliance | **100.0%** |
-| Historical Selection Overlap | **27.0%** |
-| Passed Future-Course Overlap | **18.9%** |
+| Successful Requests | 32/32 |
+| Request Success Rate | **100%** |
+| Valid Plan Rate | **100%** |
+| Nonempty Valid Plan Rate | **100%** |
+| Credit Limit Compliance | **100%** |
+| Eligibility Compliance | **100%** |
+| Open-Seat Constraint Compliance | **100%** |
+| Prerequisite Compliance | **100%** |
+| Open-Seat Recommendation Rate | 99.10% |
+| Precision@3 | 33.33% |
+| Recall@3 | 12.50% |
+| Historical Selection Overlap | 31.53% |
+| Passed Future-Course Overlap | 21.62% |
+| Mean Latency | 5,545.89 ms |
+| Median Latency | 5,338.26 ms |
+| P95 Latency | 8,430.03 ms |
+| Estimated Cost per 100 Requests | $0.081019 USD |
 
-The first five metrics measure deterministic constraint correctness.
+### Evaluation Chart
 
-The final two metrics measure historical recommendation relevance and should **not** be interpreted as prediction accuracy.
+![UDPA AI Planning Evaluation](docs/udpa_evaluation_metrics.png)
 
-Historical overlap compares AI recommendations with Student 150's hidden DORIS selections from the following semester.
+### Historical Ground Truth
 
-Because multiple valid academic plans may exist, an AI recommendation does not need to reproduce the student's exact historical choices to be considered valid.
+The recommendation evaluation uses Student 150's actual course
+selections from the target semester as historical relevance labels.
 
-Evaluation artifacts are stored in:
+- Historical course selections: 8
+- Subsequently passed courses: 5
+- Eligible planning candidates: 27
+- Historical selections within the candidate pool: 4
+
+Precision@3 measures historical matches within the first three
+returned recommendation positions, divided by three.
+
+Recall@3 measures historical matches within the first three
+positions, divided by the eight historical course-selection labels.
+
+The returned recommendation order is used as a ranking convention.
+Unfilled positions count as non-matches.
+
+Because only four historical selections are within the candidate
+pool, and the ranking cutoff is three, the theoretical maximum
+Recall@3 is 37.5%.
+
+Historical relevance metrics should not be interpreted as prediction
+accuracy or proof of academic optimality.
+
+### Operational Performance
+
+The evaluation recorded:
+
+| API Usage Metric | Result |
+|---|---:|
+| Total API calls | 97 |
+| Input tokens | 261,367 |
+| Cached input tokens | 121,496 |
+| Output tokens | 14,997 |
+| Total tokens | 276,364 |
+| Estimated total evaluation cost | $0.02592606 USD |
+| Estimated cost per 100 requests | $0.081019 USD |
+
+Token consumption is measured across all planning-agent API calls,
+including intermediate tool-calling rounds.
+
+Cost estimates use measured token consumption and the model pricing
+recorded in the evaluation results. They are not billing invoices.
+
+Latency includes local planning-agent execution and deterministic
+evaluation checks, excluding AWS network latency and browser rendering.
+
+### Evaluation Limitations
+
+The evaluation covers 32 distinct planning requests for one
+demonstration student rather than 32 independent students.
+
+Student 150's target-semester selections are excluded from direct
+peer-selection calculations, and future coursework is excluded
+from the student's historical academic snapshot.
+
+However, the system uses retrospective course-offering information
+and same-semester peer evidence. Indirect influence through derived
+offering statistics and the degree model has not been fully ruled out.
+
+Multiple valid academic plans may exist without reproducing the
+student's historical course selections.
+
+The reported results represent one frozen evaluation run and do
+not guarantee identical performance in subsequent requests.
+
+### Evaluation Artifacts
 
 - `evaluate-batch.mjs`
 - `evaluation-results.json`
 - `evaluation-results.csv`
+- `plot-evaluation.py`
 - `docs/udpa_evaluation_metrics.png`
+- `external-test-cases.md`
+
+The evaluation chart can be regenerated from the frozen results
+without making additional AI requests:
+
+```sh
+python plot-evaluation.py
+```
 
 ---
 
 ## External Testing
 
-Ten external test cases are provided in:
+The external testing document contains:
 
-```text
-external-test-cases.md
-```
+- **32 AI planning test scenarios**
+- **18 functional application test cases**
 
-Another group can use these cases to test the Planning Assistant through the user interface and record:
+These are provided in:
 
-- recommended courses;
-- total credits;
-- credit-limit compliance;
-- course availability;
-- unexpected system behavior.
+`external-test-cases.md`
 
-AI recommendations may vary between runs. External testing therefore focuses primarily on constraint compliance rather than reproduction of an exact course list.
+Independent evaluators can test recommendation validity,
+credit-limit compliance, availability constraints, usability,
+enrolment actions, persistence, course dropping, and semester
+resetting.
+
+External testing results are recorded separately from the frozen
+automated AI evaluation.
+
+Functional tests that have not been performed must be marked
+Not Tested rather than reported as successful.
+
+AI recommendations may vary between runs. External testing focuses
+primarily on constraint compliance rather than reproduction of an
+exact course list.
+
 
 ---
 
