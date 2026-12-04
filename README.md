@@ -114,6 +114,20 @@ The local database contains approximately:
 
 Eight source course-selection records with missing required identifiers were skipped during import.
 
+### Dataset Source and Attribution
+
+The DORIS dataset used in this project was obtained from the supporting materials of:
+
+Ma, Y., Ouyang, R., Long, X., Gao, Z., Lai, T., & Fan, C. (2023). DORIS: Personalized course recommendation system based on deep learning. PLOS ONE, 18(6), e0284687.
+
+- [Original research publication](https://doi.org/10.1371/journal.pone.0284687)
+- [Original dataset (S2)](https://doi.org/10.1371/journal.pone.0284687.s002)
+- [Creative Commons Attribution 4.0 License](https://creativecommons.org/licenses/by/4.0/)
+
+The original dataset files are retained in `data/doris/`. UDPA independently processes these records to construct academic snapshots, derive prerequisite relationships, model degree requirements, and simulate operational enrolment information.
+
+We acknowledge the original authors and Peking University for making this research dataset available.
+
 ### Course Completion Rule
 
 For this project:
