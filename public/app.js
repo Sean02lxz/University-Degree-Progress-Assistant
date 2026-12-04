@@ -459,9 +459,9 @@ async function handleDropCourse(code) {
     if (!isDemo) {
       const result = await api.dropCourse(code);
 
-      state.term = result.plan.term;
-      state.plan = result.plan.codes;
-      state.enrolments = result.enrolments;
+state.term = result.plan.term;
+state.plan = state.plan.filter(c => c !== code);
+state.enrolments = result.enrolments;
     } else {
       state.plan = state.plan.filter(c => c !== code);
       delete state.enrolments[code];
