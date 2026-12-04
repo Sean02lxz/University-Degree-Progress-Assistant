@@ -63,3 +63,36 @@ export function saveEnrolment(code, action) {
     DO UPDATE SET action = excluded.action
   `).run(code, action);
 }
+// Drop an individual course from the current semester
+export const dropCourse = db.transaction((code) => {
+  const plan = getPlan();
+
+  // Remove the recorded enrolment or waitlist action
+  db.prepare(`
+    DELETE FROM enrolments
+    WHERE course_code = ?
+  `).run(code);
+
+  // Remove the course from the semester plan
+  plan.codes = plan.codes.filter(
+    (courseCode) => courseCode !== code
+  );
+
+  savePlan(plan);
+
+  return {
+    plan: getPlan(),
+    enrolments: getEnrolments()
+  };
+});
+
+// Reset the entire semester plan and enrolment status
+export const resetSemester = db.transaction(() => {
+  db.prepare("DELETE FROM enrolments").run();
+  db.prepare("DELETE FROM plans WHERE id = 1").run();
+
+  return {
+    plan: getPlan(),
+    enrolments: getEnrolments()
+  };
+});
