@@ -285,6 +285,20 @@ Approved actions are stored in SQLite and persist between page refreshes and ser
 No real university enrolment occurs.
 
 ---
+### Course Dropping and Semester Reset
+
+Users can manage their recorded semester selections through two additional actions:
+
+- **Drop Course:** Remove an individual course from the semester plan and cancel its recorded enrolment or waitlist action.
+- **Reset Semester:** Clear the entire semester plan and all recorded enrolment and waitlist actions, allowing the user to start planning again.
+
+Both actions require user confirmation before execution.
+
+Changes are recorded in SQLite and reflected in the frontend without requiring a page refresh.
+
+Historical DORIS coursework, completed credits, and degree progress remain unaffected.
+
+These features also support repeated demonstration and testing scenarios without requiring manual database modifications.
 
 ## Running the Project Locally
 
@@ -450,6 +464,9 @@ It does not:
 
 Operational fields and degree rules that are absent from DORIS are transparently simulated for the project.
 
+The current deployment uses a single shared demonstration workspace rather than individual authenticated user accounts. Therefore, dropping courses or resetting the semester affects the shared demonstration state.
+
+Course availability is simulated and does not represent a live university seat allocation system.
 ---
 
 ## Security

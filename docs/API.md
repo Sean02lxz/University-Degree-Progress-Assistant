@@ -226,7 +226,99 @@ The action is stored in SQLite and persists across page refreshes and server res
 The current project performs simulated enrolment only.
 
 ---
+## DELETE `/api/enrolments/:code`
 
+Drops an individual course from the saved semester plan and removes its recorded simulated enrolment or waitlist action.
+
+### Request
+
+Example:
+
+```text
+DELETE /api/enrolments/4580
+```
+
+No request body is required.
+
+### Response
+
+```json
+{
+  "message": "4580 successfully dropped.",
+  "plan": {
+    "term": "2018-19 Semester 1",
+    "codes": ["4603", "4593"]
+  },
+  "enrolments": {
+    "4603": "waitlisted"
+  }
+}
+```
+
+The operation:
+
+- removes the specified course from the saved semester plan;
+- removes its recorded enrolment or waitlist action;
+- preserves other saved courses and enrolment records;
+- persists the changes in SQLite;
+- does not modify historical coursework or completed credits.
+
+The database operation is performed within a transaction.
+
+### Error Handling
+
+If the course is not in the saved plan and has no recorded enrolment action, the backend returns HTTP 404.
+
+```json
+{
+  "message": "Course is not in the current semester plan."
+}
+```
+
+An unexpected database or server failure returns HTTP 500.
+
+---
+
+## DELETE `/api/plans/reset`
+
+Resets the current demonstration semester and allows the user to start planning again.
+
+### Request
+
+```text
+DELETE /api/plans/reset
+```
+
+No request body is required.
+
+### Response
+
+```json
+{
+  "message": "Semester successfully reset.",
+  "plan": {
+    "term": "2018-19 Semester 1",
+    "codes": []
+  },
+  "enrolments": {}
+}
+```
+
+The operation:
+
+- clears the saved semester plan;
+- removes all recorded simulated enrolment and waitlist actions;
+- restores the default planning semester;
+- preserves historical DORIS records;
+- preserves completed credits and degree progress.
+
+The database operation is performed within a transaction.
+
+The frontend requires user confirmation before submitting the reset request and clears previous AI planning and enrolment proposals after a successful reset.
+
+An unexpected database or server failure returns HTTP 500.
+
+---
 # AI Planning API
 
 ## POST `/api/assistant/plans`
@@ -486,6 +578,11 @@ udpa.db
 
 It is excluded from Git because it is generated locally.
 
+Course dropping and semester resetting also persist through SQLite.
+
+Both operations use database transactions to ensure that changes to saved plans and recorded enrolment actions are applied together.
+
+Historical academic data remains unchanged.
 ---
 
 # Validation and Evaluation
@@ -574,11 +671,17 @@ The current API does not provide:
 - real institutional authentication;
 - real York University enrolment;
 - official York University degree auditing;
-- withdrawal functionality;
+- real institutional course withdrawal;
+- individual authenticated student workspaces;
 - production payment or identity systems;
 - guaranteed production-grade database durability;
 - authoritative academic advising.
 
 All enrolment actions are simulated.
+Simulated course dropping and semester resetting are supported.
+
+The current API operates on a single shared demonstration workspace. Changes to saved plans and enrolment records therefore affect all visitors using the same deployment.
+
+Course availability is simulated rather than managed through a live institutional seat allocation system.
 
 The system is intended to demonstrate an agentic AI workflow combining historical academic data, deterministic validation, persistence, and cloud deployment.
