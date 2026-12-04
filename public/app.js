@@ -106,13 +106,22 @@ function planner() {
 
                     <div class="plan-buttons">
 
-                      <button
-                        class="icon-button"
-                        aria-label="Remove ${escape(c.code)} from plan"
-                        data-remove="${escape(c.code)}"
-                      >
-                        ×
-                      </button>
+                      ${status ? `
+  <button
+    class="button small secondary"
+    data-drop="${escape(c.code)}"
+  >
+    Drop course
+  </button>
+` : `
+  <button
+    class="icon-button"
+    aria-label="Remove ${escape(c.code)} from plan"
+    data-remove="${escape(c.code)}"
+  >
+    ×
+  </button>
+`}
 
                       <button
                         class="button small secondary"
@@ -268,7 +277,15 @@ function planner() {
           >
             Export plan ↓
           </button>
-
+<button
+  class="button secondary wide"
+  data-action="reset-semester"
+  ${!state.plan.length && !Object.keys(state.enrolments).length
+    ? 'disabled'
+    : ''}
+>
+  Reset semester ↺
+</button>
         </section>
 
         <div class="source-note">
@@ -424,13 +441,130 @@ function proposalHtml(){return `<p class="eyebrow">YOUR SUGGESTED STARTING POINT
 function render(){const active=page();$('#main').innerHTML=({overview,requirements:requirementsPage,courses:explorer,planner,assistant}[active])();$('#page-crumb').textContent=pages[active];document.title=`${pages[active]} · UDPA`;document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===active);if(a.dataset.nav===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('#plan-count').textContent=state.plan.length;}
 async function confirmAction(title,description){$('#confirm-title').textContent=title;$('#confirm-description').textContent=description;const dialog=$('#confirm-dialog');dialog.showModal();return new Promise(resolve=>dialog.addEventListener('close',()=>resolve(dialog.returnValue==='confirm'),{once:true}));}
 async function add(code){const next=[...state.plan,code];const check=validatePlan(next,courses,completed,state.term);if(!check.valid){toast(check.errors[0]);return;}state.plan=next;persist();render();toast(`${code} added to your plan.`);}
+let semesterBusy = false;
+
+// Drop a course and remove its recorded action
+async function handleDropCourse(code) {
+  if (semesterBusy) return;
+  semesterBusy = true;
+
+  try {
+    const confirmed = await confirmAction(
+      `Drop ${code}?`,
+      'This will remove the course from your plan and cancel its simulated enrolment or waitlist action.'
+    );
+
+    if (!confirmed) return;
+
+    if (!isDemo) {
+      const result = await api.dropCourse(code);
+
+      state.term = result.plan.term;
+      state.plan = result.plan.codes;
+      state.enrolments = result.enrolments;
+    } else {
+      state.plan = state.plan.filter(c => c !== code);
+      delete state.enrolments[code];
+    }
+
+    // Clear outdated AI recommendations
+    proposal = null;
+    enrolmentProposal = null;
+
+    // Refresh simulated course availability
+    await refreshCourseAvailability();
+
+    persist();
+    render();
+
+    toast(`${code} successfully dropped.`);
+
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    semesterBusy = false;
+  }
+}
+
+// Reset the entire semester
+async function handleResetSemester() {
+  if (semesterBusy) return;
+  semesterBusy = true;
+
+  try {
+    const confirmed = await confirmAction(
+      'Reset your semester?',
+      'This will clear your saved plan and all simulated enrolment and waitlist actions. Your completed coursework and degree progress will not be affected.'
+    );
+
+    if (!confirmed) return;
+
+    if (!isDemo) {
+      const result = await api.resetSemester();
+
+      state.term = result.plan.term;
+      state.plan = result.plan.codes;
+      state.enrolments = result.enrolments;
+    } else {
+      state.plan = [];
+      state.enrolments = {};
+    }
+
+    // Clear outdated AI recommendations
+    proposal = null;
+    enrolmentProposal = null;
+
+    await refreshCourseAvailability();
+
+    persist();
+    render();
+
+    toast('Semester successfully reset.');
+
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    semesterBusy = false;
+  }
+}
+
+// Reload course availability after a drop or reset
+async function refreshCourseAvailability() {
+  if (!isDemo) {
+    try {
+      const data = await api.load();
+      courses = data.courses;
+    } catch (error) {
+      console.warn('Could not refresh course availability.', error);
+    }
+  } else {
+    courses = structuredClone(demoCourses);
+
+    for (const course of courses) {
+      if (state.enrolments[course.code] === 'enrolled') {
+        course.seats = Math.max(0, course.seats - 1);
+      }
+    }
+  }
+}
 document.addEventListener('click',async event=>{
-  const button=event.target.closest('button');if(!button||button.disabled)return;
+  const button = event.target.closest('button');
+
+  if (!button || button.disabled || semesterBusy) return;
+
+  if (button.dataset.drop) {
+    await handleDropCourse(button.dataset.drop);
+    return;
+  }
   if(button.dataset.add){add(button.dataset.add);return;}
   if(button.dataset.remove){state.plan=state.plan.filter(c=>c!==button.dataset.remove);persist();render();return;}
   if(button.dataset.enrol){const code=button.dataset.enrol,c=courses.find(c=>c.code===code);if(!validatePlan(state.plan,courses,completed,state.term).valid){toast('Resolve your plan issues first.');return;}const action=c.seats?'enrolled':'waitlisted';if(!await confirmAction(`${action==='enrolled'?'Enrol in':'Join the waitlist for'} ${code}?`,`${isDemo?'This is a demonstration; no real university record will change.':'This action will be sent to the connected server.'} ${c.title} · ${c.credits} credits.`))return;
     button.disabled=true;try{if(!isDemo)await api.enrol(code,action);state.enrolments[code]=action;if(action==='enrolled')c.seats=Math.max(0,c.seats-1);persist();render();toast(`${code}: ${action==='enrolled'?'enrolment':'waitlist'} ${isDemo?'simulated':'recorded'}.`);}catch(e){toast(e.message);button.disabled=false;}return;}
   switch(button.dataset.action){
+        case 'reset-semester': {
+      await handleResetSemester();
+      break;
+    }
     case 'clear-filters':query='';area='all';availability='all';render();break;
     case 'save-plan':{const check=validatePlan(state.plan,courses,completed,state.term);if(!check.valid){toast(check.errors[0]);break;}button.disabled=true;try{if(!isDemo)await api.savePlan({term:state.term,codes:state.plan});persist();toast(isDemo?'Plan saved in this browser.':'Plan saved.');}catch(e){toast(e.message);}finally{button.disabled=false;}break;}
     case 'apply-proposal': {
