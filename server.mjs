@@ -25,7 +25,9 @@ import {
   getPlan,
   savePlan,
   getEnrolments,
-  saveEnrolment
+  saveEnrolment,
+  dropCourse,
+  resetSemester
 } from "./db.mjs";
 
 /*
@@ -108,7 +110,7 @@ app.get("/api/workspace", (req, res) => {
     title: course.course_name,
 
     description:
-      `${course.relevanceTier} · ${Math.round(
+      `${course.relevanceTier} Â· ${Math.round(
         course.cohortPeerRate * 100
       )}% of comparable CS peers selected this course.`,
 
@@ -191,7 +193,60 @@ app.post("/api/enrolments", (req, res) => {
   });
 });
 
+// ============================================================
+// DROP COURSE / RESET SEMESTER
+// ============================================================
 
+// Drop an enrolled or waitlisted course
+app.delete("/api/enrolments/:code", (req, res) => {
+  try {
+    const code = req.params.code;
+    const plan = getPlan();
+    const enrolments = getEnrolments();
+
+    // Make sure the course exists in the current workspace
+    if (!plan.codes.includes(code) && !enrolments[code]) {
+      return res.status(404).json({
+        message: "Course is not in the current semester plan."
+      });
+    }
+
+    const result = dropCourse(code);
+
+    res.json({
+      message: `${code} successfully dropped.`,
+      plan: result.plan,
+      enrolments: result.enrolments
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message: "Unable to drop the course."
+    });
+  }
+});
+
+// Clear the current semester plan and enrolments
+app.delete("/api/plans/reset", (req, res) => {
+  try {
+    const result = resetSemester();
+
+    res.json({
+      message: "Semester successfully reset.",
+      plan: result.plan,
+      enrolments: result.enrolments
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message: "Unable to reset the semester."
+    });
+  }
+});
 // ============================================================
 // AI COURSE PLANNING
 // ============================================================
@@ -432,7 +487,7 @@ app.post(
           continue;
         }
 
-        // Open seats → enrol
+        // Open seats â†’ enrol
         if (
           availability.available &&
           item.action !== "enrolled"
@@ -442,7 +497,7 @@ app.post(
           );
         }
 
-        // Full → waitlist
+        // Full â†’ waitlist
         if (
           !availability.available &&
           item.action !== "waitlisted"
