@@ -13,6 +13,15 @@ export const api={
   savePlan:plan=>request('/plans',{method:'PUT',body:JSON.stringify(plan)}),
   enrol:(code,action)=>request('/enrolments',{method:'POST',body:JSON.stringify({code,action})}),
   assistant:preferences=>request('/assistant/plans',{method:'POST',body:JSON.stringify(preferences)}),
+    dropCourse: code =>
+    request('/enrolments/' + encodeURIComponent(code), {
+      method: 'DELETE'
+    }),
+
+  resetSemester: () =>
+    request('/plans/reset', {
+      method: 'DELETE'
+    }),
   enrolmentActions: plan =>
   request('/assistant/enrolment-actions', {
     method: 'POST',
